@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Ivory Table — Culinary Menu</title>
+  <style>
+    :root {
+      --ivory-pink: #FDF2F4;
+      --ivory-surface: #FFF9FA;
+      --blush-tint: #F8E1E7;
+      --rose-border: #E8C5CE;
+      --dusty-rose: #B76E79;
+      --deep-berry: #5C2B35;
+      --espresso-ink: #382227;
+      --muted-mauve: #7A545C;
+      --gold-accent: #C59B6D;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+      background-color: var(--ivory-pink);
+      color: var(--espresso-ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: var(--ivory-surface);
+      border-bottom: 1px solid var(--rose-border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 1.5rem;
+      box-shadow: 0 2px 12px rgba(92, 43, 53, 0.04);
+    }
+
+    .nav-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--deep-berry);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--dusty-rose);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted-mauve);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--dusty-rose);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 860px;
+      margin: 3.5rem auto 2.5rem;
+      padding: 0 1.5rem;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: var(--blush-tint);
+      color: var(--deep-berry);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--rose-border);
+      margin-bottom: 1.1rem;
+    }
+
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      color: var(--deep-berry);
+      line-height: 1.18;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--muted-mauve);
+      font-size: 1.08rem;
+      max-width: 620px;
+      margin: 0 auto 1.75rem;
+    }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 2.5rem;
+      padding: 0 1rem;
+    }
+
+    .filter-btn {
+      background-color: var(--ivory-surface);
+      color: var(--deep-berry);
+      border: 1px solid var(--rose-border);
+      padding: 0.5rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background-color: var(--dusty-rose);
+      color: #FFFFFF;
+      border-color: var(--dusty-rose);
+    }
+
+    /* Main Content Container */
+    main {
+      max-width: 1040px;
+      margin: 0 auto 4rem;
+      padding: 0 1.5rem;
+    }
+
+    .menu-section {
+      margin-bottom: 3.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-header h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.85rem;
+      color: var(--deep-berry);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-divider {
+      width: 64px;
+      height: 2px;
+      background-color: var(--dusty-rose);
+      margin: 0.6rem auto 0;
+    }
+
+    /* Menu Cards Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .menu-card {
+      background-color: var(--ivory-surface);
+      border: 1px solid var(--rose-border);
+      border-radius: 14px;
+      padding: 1.45rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(183, 110, 121, 0.12);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .item-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--deep-berry);
+    }
+
+    .item-price {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--dusty-rose);
+      white-space: nowrap;
+    }
+
+    .item-desc {
+      font-size: 0.94rem;
+      color: var(--muted-mauve);
+      margin-bottom: 1rem;
+    }
+
+    .item-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      background-color: var(--blush-tint);
+      color: var(--deep-berry);
+    }
+
+    /* Info & Hours Banner */
+    .info-banner {
+      background-color: var(--blush-tint);
+      border: 1px solid var(--rose-border);
+      border-radius: 16px;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .info-block h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+      color: var(--deep-berry);
+      margin-bottom: 0.45rem;
+    }
+
+    .info-block p {
+      font-size: 0.93rem;
+      color: var(--espresso-ink);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--ivory-surface);
+      border-top: 1px solid var(--rose-border);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--muted-mauve);
+      font-size: 0.9rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="brand">The Ivory <span>Table</span></a>
+      <nav>
+        <a href="#starters">Starters</a>
+        <a href="#mains">Mains</a>
+        <a href="#desserts">Desserts</a>
+        <a href="#drinks">Drinks</a>
+        <a href="#visit">Visit</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <span class="hero-badge">Seasonal Menu &bull; Crafted Fresh Daily</span>
+    <h1>Refined Flavors in Warm Ivory &amp; Rose</h1>
+    <p>Explore our curated selection of artisanal small plates, signature mains, delicate pastries, and botanical infusions.</p>
+  </section>
+
+  <div class="filter-bar" role="tablist" aria-label="Menu Category Filter">
+    <button class="filter-btn active" data-filter="all">All Offerings</button>
+    <button class="filter-btn" data-filter="starters">Starters</button>
+    <button class="filter-btn" data-filter="mains">Signature Mains</button>
+    <button class="filter-btn" data-filter="desserts">Desserts</button>
+    <button class="filter-btn" data-filter="drinks">Drinks &amp; Teas</button>
+  </div>
+
+  <main>
+    <!-- Starters -->
+    <section class="menu-section" id="starters" data-category="starters">
+      <div class="section-header">
+        <h2>Small Plates &amp; Starters</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="menu-grid">
+        <article class="menu-card">
+          <div>
+            <div class="card-top">
+              <h3 class="item-title">Whipped Ricotta &amp; Fig Tartine</h3>
+              <span class="item-price">$14</span>
+            </div>
+            <p class="item-desc">Artisanal sourdough topped with house-whipped ricotta, roasted black mission figs, wildflower honey, and crushed pistachios.</p>
+          </div>
+          <div class="item-tags">
+            <span class="tag">Vegetarian</span>
+            <span class="tag">Chef's Pick</span>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div>
+            <div class="card-top">
+              <h3 class="item-title">Seared Scallop Crudo</h3>
+              <span class="item-price">$18</span>
+            </div>
+            <p class="item-desc">Hokkaido scallops dressed in blood orange vinaigrette, pink peppercorns, micro cilantro, and cold-pressed olive oil.</p>
+          </div>
+          <div class="item-tags">
+            <span class="tag">Gluten-Free</span>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div>
+            <div class="card-top">
+              <h3 class="item-title">Heirloom Beet &amp; Burrata Salad</h3>
+              <span class="item-price">$16</span>
+            </div>
+            <p class="item-desc">Salt-roasted candy stripe beets, creamy pugliese burrata, aged balsamic glaze, and toasted hazelnut crumble.</p>
+          </div>
+          <div class="item-tags">
+            <span class="tag">Vegetarian</span>
+            <span class="tag">Gluten-Free</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Mains -->
+    <section class="menu-section" id="mains" data-category="mains">
+      <div class="section-header">
+        <h2>Signature Mains</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="menu-grid">
+        <article class="menu-card">
+          <div>
+            <div class="card-top">
+              <h3 class="item-title">Pan-Roasted Duck Breast</h3>
+              <span class="item-price">$34</span>
+            </div>
+            <p class="item-desc">Crispy-skin moulard duck served with hibiscus-cherry reduction, parsnip silk purée, and charred baby bok choy.</p>
+          </div>
+          <div class="item-tags">
+            <span class="tag">Signature</span>
+            <span class="tag">Gluten-Free</span>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div>
+            <div class="card-top">
+              <h3 class="item-title">Truffle Mushroom Tagliatelle</h3>
+              <span class="item-price">$28</span>
+            </div>
+            <p class="item-desc">Hand-rolled egg ribbon pasta tossed with roasted chanterelles, black winter truffle butter, thyme, and aged parmigiano.</p>
+          </div>
+          <div class="item-tags">
+            <span class="tag">Vegetarian</span>
+            <span class="tag">House Pasta</span>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div>
+            <div class="card-top">
+              <h3 class="item-title">Herb-Crusted Sea Bass</h3>
+              <span class="item-price">$36</span>
+            </div>
+            <p class="item-desc">Wild-caught Chilean sea bass over saffron fennel velouté, fingerling potatoes, and blistered cherry tomatoes.</p>
+          </div>
+          <div class="item-tags">
+            <span class="tag">Sustainable Catch</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Desserts -->
+    <section class="menu-section" id="desserts" data-category="desserts">
+      <div class="section-header">
+        <h2>Pastries &amp; Desserts</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="menu-grid">
+        <article class="menu-card">
+          <div>
+            <div class="card-top">
+              <h3 class="item-title">Rosewater &amp; Lychee Panna Cotta</h3>
+              <span class="item-price">$12</span>
+            </div>
+            <p class="item-desc">Silky vanilla bean cream infused with Damascus rosewater, topped with lychee compote and edible rose petals.</p>
+          </div>
+          <div class="item-tags">
+            <span class="tag">House Favorite</span>
+            <span class="tag">Gluten-Free</span>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div>
+            <div class="card-top">
+              <h3 class="item-title">Dark Chocolate Raspberry Tart</h3>
+              <span class="item-price">$13</span>
+            </div>
+            <p class="item-desc">70% Valrhona chocolate ganache in a crisp almond sablé shell with fresh raspberries and Chantilly cream.</p>
+          </div>
+          <div class="item-tags">
+            <span class="tag">Vegetarian</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Drinks -->
+    <section class="menu-section" id="drinks" data-category="drinks">
+      <div class="section-header">
+        <h2>Botanical Drinks &amp; Teas</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="menu-grid">
+        <article class="menu-card">
+          <div>
+            <div class="card-top">
+              <h3 class="item-title">Ivory Blush Spritz</h3>
+              <span class="item-price">$11</span>
+            </div>
+            <p class="item-desc">Sparkling white peach nectar, hibiscus blossom infusion, fresh lemon, and chilled botanical tonic.</p>
+          </div>
+          <div class="item-tags">
+            <span class="tag">Zero-Proof</span>
+            <span class="tag">Refreshing</span>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div>
+            <div class="card-top">
+              <h3 class="item-title">Velvet Rose Matcha Latte</h3>
+              <span class="item-price">$8</span>
+            </div>
+            <p class="item-desc">Ceremonial Uji matcha whisked with steamed oat milk, organic rose syrup, and a dusting of pink pitaya.</p>
+          </div>
+          <div class="item-tags">
+            <span class="tag">Vegan</span>
+            <span class="tag">Hot or Iced</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Visit Info -->
+    <section class="info-banner" id="visit">
+      <div class="info-block">
+        <h3>Hours</h3>
+        <p>Tue – Fri: 11:30 AM – 10:00 PM<br />Sat – Sun: 10:00 AM – 11:00 PM<br />Monday: Closed</p>
+      </div>
+      <div class="info-block">
+        <h3>Location</h3>
+        <p>248 Ivory Blossom Avenue<br />Garden District</p>
+      </div>
+      <div class="info-block">
+        <h3>Reservations &amp; Inquiries</h3>
+        <p>hello@theivorytable.example<br />Walk-ins always welcome</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 The Ivory Table. Hosted on GitHub Pages.</p>
+  </footer>
+
+  <script>
+    // Pure client-side category filter (100% GitHub Pages compatible)
+    const buttons = document.querySelectorAll('.filter-btn');
+    const sections = document.querySelectorAll('.menu-section');
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        buttons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        const selected = button.getAttribute('data-filter');
+        sections.forEach(section => {
+          if (selected === 'all' || section.getAttribute('data-category') === selected) {
+            section.classList.remove('hidden');
+          } else {
+            section.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
